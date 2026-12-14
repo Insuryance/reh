@@ -1,4 +1,4 @@
-# REA-Hardware
+# Reverse Engineer Hardware (REH)
 
 **Reverse engineer hardware with AI agents.** One MCP server over the physical layer (PCB analysis, logic capture, JTAG/SWD, flash readout) that hands firmware to [REA](https://github.com/morluto/rea) for the binary layer. Evidence-first, human-approved, read-only by design.
 
