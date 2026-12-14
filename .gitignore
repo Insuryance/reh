@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.rea-hw/
+*.log
+*.tgz
+.DS_Store
+coverage/

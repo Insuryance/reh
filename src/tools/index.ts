@@ -1,0 +1,30 @@
+import type { HwTool } from "../core/tool.js";
+import { busCapture, busDecode, busScanDevices } from "./bus.js";
+import { debugDumpMemory, debugProbe } from "./debug.js";
+import { fwExtract, fwHandoffRea, fwScan, fwStrings, fwTriage } from "./firmware.js";
+import { flashDetect, flashRead } from "./flash.js";
+import { evidenceAddFile, evidenceList, evidenceNote, hwDoctor, hwMethodology } from "./meta.js";
+import { pcbAnalyzePhoto, pinoutScanGuide } from "./pcb.js";
+
+/** The full hw tool catalog, in the order an investigation usually uses them. */
+export const TOOLS = [
+  hwMethodology,
+  hwDoctor,
+  evidenceNote,
+  evidenceAddFile,
+  evidenceList,
+  pcbAnalyzePhoto,
+  pinoutScanGuide,
+  busScanDevices,
+  busCapture,
+  busDecode,
+  debugProbe,
+  debugDumpMemory,
+  flashDetect,
+  flashRead,
+  fwTriage,
+  fwStrings,
+  fwScan,
+  fwExtract,
+  fwHandoffRea,
+] as unknown as HwTool[];

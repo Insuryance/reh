@@ -1,0 +1,65 @@
+{
+  "name": "rea-hardware",
+  "version": "0.1.0",
+  "description": "Reverse engineer hardware with AI agents: one MCP server over PCB analysis, logic capture, JTAG/SWD, flash readout and firmware triage — evidence-first, human-approved, and REA-compatible.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "rea-hw": "./dist/cli.js",
+    "rea-hardware": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/cli.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "reverse-engineering",
+    "hardware",
+    "firmware",
+    "mcp",
+    "model-context-protocol",
+    "jtag",
+    "swd",
+    "flashrom",
+    "sigrok",
+    "openocd",
+    "binwalk",
+    "ai-agents",
+    "rea"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Insuryance/reh.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
