@@ -6,5 +6,8 @@ export { defineTool, type HwTool, type ToolContext, type Layer } from "./core/to
 export { BACKENDS, checkBackends, resolveBackend } from "./core/backends.js";
 export { PHASES, type Phase } from "./methodology/phases.js";
 export * as triage from "./firmware/triage.js";
+export * as uart from "./bus/uart.js";
+export { parseCaptureCsv, serializeCaptureCsv, readCapture, writeCapture, type DigitalCapture } from "./bus/capture.js";
+export { runBenchmark, formatBenchmark, type BenchSummary } from "./bench/uart.js";
 export { TOOLS } from "./tools/index.js";
 export { VERSION } from "./version.js";

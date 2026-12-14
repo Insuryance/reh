@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline/promises";
+import { formatBenchmark, runBenchmark } from "./bench/uart.js";
 import type { Asker } from "./core/approval.js";
 import { checkBackends } from "./core/backends.js";
 import { toToolResult } from "./core/finding.js";
@@ -16,6 +18,7 @@ Usage:
   rea-hw tools                       List the tool catalog
   rea-hw run <tool> [json-args]      Run one tool from the terminal, e.g.
                                        rea-hw run fw_triage '{"path":"firmware.bin"}'
+  rea-hw bench [--json out.json]     Benchmark the UART discovery engine
   rea-hw setup                       Print MCP registration snippets for common agents
   rea-hw --version | --help
 
@@ -80,6 +83,16 @@ async function main(argv: string[]): Promise<number> {
       if (rest.includes("--json")) console.log(JSON.stringify(result, null, 2));
       else console.log(toToolResult(result).content[0]!.text);
       return result.status === "error" ? 1 : 0;
+    }
+    case "bench": {
+      const summary = runBenchmark();
+      console.log(formatBenchmark(summary));
+      const jsonIdx = rest.indexOf("--json");
+      if (jsonIdx >= 0 && rest[jsonIdx + 1]) {
+        await writeFile(rest[jsonIdx + 1] as string, JSON.stringify(summary, null, 2));
+        console.log(`\nWrote ${rest[jsonIdx + 1]}`);
+      }
+      return summary.baudAccuracy === 1 && summary.txAccuracy === 1 ? 0 : 1;
     }
     case "setup": {
       console.log(`Claude Code:

@@ -1,6 +1,6 @@
 {
   "name": "rea-hardware",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reverse engineer hardware with AI agents: one MCP server over PCB analysis, logic capture, JTAG/SWD, flash readout and firmware triage — evidence-first, human-approved, and REA-compatible.",
   "type": "module",
   "main": "./dist/index.js",
@@ -30,7 +30,8 @@
     "test": "vitest run",
     "dev": "tsx src/cli.ts",
     "check": "npm run typecheck && npm test && npm run build",
-    "prepublishOnly": "npm run check"
+    "prepublishOnly": "npm run check",
+    "bench": "tsx src/cli.ts bench"
   },
   "keywords": [
     "reverse-engineering",

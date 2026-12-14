@@ -8,7 +8,8 @@
 
 ## What it is
 
-- **19 tools** across six layers: `meta`, `pcb`, `bus`, `debug`, `flash`, `firmware`, plus an evidence store.
+- **21 tools** across six layers: `meta`, `pcb`, `bus`, `debug`, `flash`, `firmware`, plus an evidence store.
+- **UART auto-discovery with no hardware.** `bus_identify_uart` takes a logic-analyzer capture, finds the TX line, detects the baud, and decodes the ASCII boot log; `bus_simulate_uart` builds a virtual target to rehearse the whole flow. See [`docs/UART-DISCOVERY.md`](docs/UART-DISCOVERY.md).
 - **No disassembler of its own.** Firmware goes to REA via `fw_handoff_rea`; REA-Hardware owns only the physical half and firmware triage.
 - **Evidence-first.** Every result is a set of claims, each tagged `confirmed` / `likely` / `speculative` and pointing at evidence ids (photos, captures, dumps, tool transcripts) hashed into a local session store.
 - **Human-in-the-loop.** The five tools that touch a live board (`bus_capture`, `debug_probe`, `debug_dump_memory`, `flash_detect`, `flash_read`) pass an approval gate on every call. No tool argument can bypass it.
@@ -57,6 +58,11 @@ rea-hw tools                                   # the catalog
 rea-hw run hw_methodology                       # the seven-phase method
 rea-hw run fw_triage '{"path":"firmware.bin"}'  # triage an image, no deps needed
 rea-hw run fw_strings '{"path":"fw.bin","pattern":"uart|baud|console"}'
+
+# UART discovery, end to end, no hardware:
+rea-hw run bus_simulate_uart '{"text":"U-Boot 2019.04\r\n# ","baud":115200,"sampleRate":2000000}'
+rea-hw run bus_identify_uart '{"capturePath":"<path from the simulate step>"}'
+rea-hw bench                                    # benchmark the UART engine
 ```
 
 ## The method

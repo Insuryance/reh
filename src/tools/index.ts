@@ -5,6 +5,7 @@ import { fwExtract, fwHandoffRea, fwScan, fwStrings, fwTriage } from "./firmware
 import { flashDetect, flashRead } from "./flash.js";
 import { evidenceAddFile, evidenceList, evidenceNote, hwDoctor, hwMethodology } from "./meta.js";
 import { pcbAnalyzePhoto, pinoutScanGuide } from "./pcb.js";
+import { busIdentifyUart, busSimulateUart } from "./uart.js";
 
 /** The full hw tool catalog, in the order an investigation usually uses them. */
 export const TOOLS = [
@@ -18,6 +19,8 @@ export const TOOLS = [
   busScanDevices,
   busCapture,
   busDecode,
+  busIdentifyUart,
+  busSimulateUart,
   debugProbe,
   debugDumpMemory,
   flashDetect,
