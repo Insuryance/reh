@@ -75,9 +75,10 @@ export const PHASES: Phase[] = [
     steps: [
       "Triage: entropy map, signatures, architecture and load address.",
       "Carve and extract filesystems, kernels and bootloaders.",
+      "Index the hardware the firmware reveals (SoC, peripherals, external chips) from device tree, MMIO references, strings and USB descriptors.",
       "Load code into Ghidra/IDA through REA for function-level analysis.",
     ],
-    tools: ["fw_triage", "fw_strings", "fw_scan", "fw_extract", "fw_handoff_rea"],
+    tools: ["fw_triage", "fw_strings", "fw_scan", "fw_extract", "fw_index_components", "fw_handoff_rea"],
     exitCriteria: "Architecture, load address and the functions behind the behavior you care about.",
     physical: false,
   },

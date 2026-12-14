@@ -9,5 +9,8 @@ export * as triage from "./firmware/triage.js";
 export * as uart from "./bus/uart.js";
 export { parseCaptureCsv, serializeCaptureCsv, readCapture, writeCapture, type DigitalCapture } from "./bus/capture.js";
 export { runBenchmark, formatBenchmark, type BenchSummary } from "./bench/uart.js";
+export { buildComponentIndex, type ComponentIndex, type Component } from "./index/indexer.js";
+export * as dtb from "./index/dtb.js";
+export { scanMmio, FAMILIES } from "./index/peripherals.js";
 export { TOOLS } from "./tools/index.js";
 export { VERSION } from "./version.js";

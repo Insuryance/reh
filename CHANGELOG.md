@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-15
+
+Adds hardware component indexing — recovering a device's components from its firmware.
+
+### Added
+- `fw_index_components` — infer the SoC, on-chip peripherals, external chips, and USB identities a firmware reveals, fusing five signals (device tree, MMIO base-address references, chip strings, USB descriptors, architecture). Each component carries its source, evidence, and confidence.
+- Flattened Device Tree parser and builder (`src/index/dtb.ts`) — extracts `compatible`-string components from embedded `.dtb` blobs (the highest-precision signal).
+- MMIO peripheral databases for STM32F4 and nRF52 with datasheet base addresses, and a literal-pool scanner (`src/index/peripherals.ts`), after FirmXRay / P2IM.
+- Component signature database (`src/index/signatures.ts`): chip/driver names, Linux device-tree vendor prefixes, USB VID/PID, I²C address hints.
+- Component-index benchmark (`rea-hw bench index`) over real-format device trees and synthetic bare-metal firmware with ground truth: recall 100%, precision ~96%, F1 ~0.98. `rea-hw bench` now runs UART + index suites.
+- `docs/RESEARCH.md` (literature and citations) and `docs/COMPONENT-INDEX.md`; methodology phase 5 updated.
+
 ## [0.2.0] - 2026-12-15
 
 Adds the UART discovery workflow (the logic-analyzer technique), done offline.

@@ -21,8 +21,9 @@ describe("MCP server over a transport", () => {
 
   it("lists the full tool catalog with schemas", async () => {
     const { tools } = await client.listTools();
-    expect(tools.length).toBe(21);
+    expect(tools.length).toBe(22);
     expect(tools.find((t) => t.name === "bus_identify_uart")).toBeDefined();
+    expect(tools.find((t) => t.name === "fw_index_components")).toBeDefined();
     const triage = tools.find((t) => t.name === "fw_triage");
     expect(triage?.inputSchema.properties).toHaveProperty("path");
     expect(tools.find((t) => t.name === "flash_read")?.annotations?.readOnlyHint).toBe(false);

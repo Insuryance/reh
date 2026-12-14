@@ -2,6 +2,7 @@ import type { HwTool } from "../core/tool.js";
 import { busCapture, busDecode, busScanDevices } from "./bus.js";
 import { debugDumpMemory, debugProbe } from "./debug.js";
 import { fwExtract, fwHandoffRea, fwScan, fwStrings, fwTriage } from "./firmware.js";
+import { fwIndexComponents } from "./indexer.js";
 import { flashDetect, flashRead } from "./flash.js";
 import { evidenceAddFile, evidenceList, evidenceNote, hwDoctor, hwMethodology } from "./meta.js";
 import { pcbAnalyzePhoto, pinoutScanGuide } from "./pcb.js";
@@ -29,5 +30,6 @@ export const TOOLS = [
   fwStrings,
   fwScan,
   fwExtract,
+  fwIndexComponents,
   fwHandoffRea,
 ] as unknown as HwTool[];

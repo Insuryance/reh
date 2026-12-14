@@ -1,6 +1,6 @@
 {
   "name": "rea-hardware",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Reverse engineer hardware with AI agents: one MCP server over PCB analysis, logic capture, JTAG/SWD, flash readout and firmware triage — evidence-first, human-approved, and REA-compatible.",
   "type": "module",
   "main": "./dist/index.js",
